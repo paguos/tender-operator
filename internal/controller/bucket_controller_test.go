@@ -211,6 +211,43 @@ func TestBucketRoleChange(t *testing.T) {
 	}
 }
 
+func TestBucketReadBucket(t *testing.T) {
+	const reader = "roles/storage.legacyBucketReader"
+	e := newEnv(t, newIdentity("app"), newBucket(withAccess("app")))
+	e.mustReconcileIdentity("app")
+	e.mustReconcileBucket()
+	// Google adds bindings of its own to this role; they must survive.
+	if err := e.cloud.GrantBucketRole(e.ctx, wantBucket, reader, "projectViewer:"+project); err != nil {
+		t.Fatal(err)
+	}
+	if m := e.cloud.Members(wantBucket, reader); slices.Contains(m, e.member("app")) {
+		t.Fatalf("granted without readBucket: %v", m)
+	}
+
+	e.updateBucket(func(b *cloudv1alpha1.Bucket) { b.Spec.Access[0].ReadBucket = true })
+	e.mustReconcileBucket()
+
+	if m := e.cloud.Members(wantBucket, reader); !slices.Contains(m, e.member("app")) {
+		t.Errorf("legacyBucketReader = %v", m)
+	}
+	if m := e.cloud.Members(wantBucket, "roles/storage.objectAdmin"); !slices.Equal(m, []string{e.member("app")}) {
+		t.Errorf("objectAdmin = %v", m)
+	}
+	if n := len(e.getBucket().Status.Bindings); n != 2 {
+		t.Errorf("status.bindings = %v", e.getBucket().Status.Bindings)
+	}
+
+	e.updateBucket(func(b *cloudv1alpha1.Bucket) { b.Spec.Access[0].ReadBucket = false })
+	e.mustReconcileBucket()
+
+	if m := e.cloud.Members(wantBucket, reader); !slices.Equal(m, []string{"projectViewer:" + project}) {
+		t.Errorf("legacyBucketReader = %v", m)
+	}
+	if m := e.cloud.Members(wantBucket, "roles/storage.objectAdmin"); len(m) != 1 {
+		t.Errorf("objectAdmin = %v", m)
+	}
+}
+
 func TestBucketLeavesOtherBindingsAlone(t *testing.T) {
 	e := newEnv(t, newIdentity("app"), newBucket(withAccess("app")))
 	e.mustReconcileIdentity("app")

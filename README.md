@@ -91,11 +91,12 @@ spec:
 | `deletionPolicy` | `Retain` | `Delete` removes the bucket only once it's empty. A bucket with objects blocks deletion (condition reason `DeletionBlocked`) until you empty it. |
 | `access[].identityRef` | | An Identity in the same namespace. References never cross namespaces. |
 | `access[].role` | `objectAdmin` | `objectViewer`, `objectCreator` or `objectAdmin` (the `roles/storage.*` roles). One role per Identity. |
+| `access[].readBucket` | `false` | Also grants `roles/storage.legacyBucketReader`, which adds `storage.buckets.get` (and object listing). Needed by clients that check the bucket exists, such as Barman Cloud. |
 
 ## Behaviour
 
 - **Reconcile:** creates what's missing and resets drift (storage class, labels, IAM bindings). Ready objects are rechecked every `--resync` (10m).
-- **Access:** a Bucket grants each listed Identity its role and records what it granted in `status.bindings`. Bindings it granted that leave `access` are revoked. Bindings tender didn't grant are never touched. While a referenced Identity is missing or not ready, the bucket still exists but no access changes are made (reasons `IdentityNotFound`, `IdentityNotReady`). The Bucket picks up the change as soon as the Identity becomes ready.
+- **Access:** a Bucket grants each listed Identity its role (plus the bucket reader role with `readBucket`) and records what it granted in `status.bindings`. Bindings it granted that leave `access` are revoked. Bindings tender didn't grant are never touched. While a referenced Identity is missing or not ready, the bucket still exists but no access changes are made (reasons `IdentityNotFound`, `IdentityNotReady`). The Bucket picks up the change as soon as the Identity becomes ready.
 - **Ownership:** buckets carry the labels `managed-by=tender`, `namespace` and `name`. tender refuses to adopt a bucket without them (reason `BucketConflict`), and never changes or deletes one. It also refuses to overwrite a Secret or ConfigMap it doesn't own (`SecretConflict`, `ConfigMapConflict`).
 - **Keys:** one key per Identity. The Secret records its ID in the `cloud.paguos.dev/key-id` annotation. If the Secret is deleted or the key is revoked, tender creates a new key, then deletes every other key of that service account. To rotate, delete the Secret.
 - **Project roles:** an Identity grants each role in `projectRoles` to its service account on the project, and records what it granted in `status.projectRoles`. Roles it granted that leave the list are revoked. Bindings tender didn't grant, and conditional bindings, are never touched. If the list names a role that isn't allowed, nothing is granted or revoked and Ready is False with reason `RoleNotAllowed`. With no allow list, no roles are allowed.

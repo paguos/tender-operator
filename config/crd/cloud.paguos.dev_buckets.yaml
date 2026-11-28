@@ -62,6 +62,13 @@ spec:
                         namespace.
                       minLength: 1
                       type: string
+                    readBucket:
+                      description: |-
+                        ReadBucket also grants roles/storage.legacyBucketReader, so the Identity
+                        can read the bucket's metadata (storage.buckets.get), which the object
+                        roles don't include. Some clients check that the bucket exists before
+                        using it.
+                      type: boolean
                     role:
                       default: objectAdmin
                       description: Role on the bucket's objects.

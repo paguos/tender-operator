@@ -18,3 +18,4 @@ spec:
   access:
     - identityRef: my-app
       role: objectAdmin        # objectViewer | objectCreator | objectAdmin
+      # readBucket: true       # also allow reading the bucket's metadata
