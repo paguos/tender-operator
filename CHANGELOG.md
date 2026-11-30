@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/paguos/tender-operator/compare/v0.4.0...v0.5.0) (2026-11-30)
+
+
+### Features
+
+* let a Bucket grant read access to its metadata (readBucket) ([#11](https://github.com/paguos/tender-operator/issues/11)) ([216480d](https://github.com/paguos/tender-operator/commit/216480db90aa0b6b626887174ba4d63cc1be48b7))
+
 ## [0.4.0](https://github.com/paguos/tender-operator/compare/v0.3.0...v0.4.0) (2026-11-28)
 
 
