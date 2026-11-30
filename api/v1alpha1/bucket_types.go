@@ -28,6 +28,10 @@ const (
 // IAMRole returns the Google Cloud role, e.g. roles/storage.objectAdmin.
 func (r BucketRole) IAMRole() string { return "roles/storage." + string(r) }
 
+// BucketReaderRole lets a member read the bucket's own metadata
+// (storage.buckets.get) and list its objects.
+const BucketReaderRole = "roles/storage.legacyBucketReader"
+
 // BucketAccess grants an Identity in the same namespace a role on the bucket.
 type BucketAccess struct {
 	// IdentityRef is the name of an Identity in this namespace.
@@ -38,6 +42,13 @@ type BucketAccess struct {
 	// +kubebuilder:default=objectAdmin
 	// +optional
 	Role BucketRole `json:"role,omitempty"`
+
+	// ReadBucket also grants roles/storage.legacyBucketReader, so the Identity
+	// can read the bucket's metadata (storage.buckets.get), which the object
+	// roles don't include. Some clients check that the bucket exists before
+	// using it.
+	// +optional
+	ReadBucket bool `json:"readBucket,omitempty"`
 }
 
 // BucketSpec is the desired state of a Bucket.

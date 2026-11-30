@@ -182,7 +182,7 @@ func (r *BucketReconciler) reconcileConfigMap(ctx context.Context, b *cloudv1alp
 	return nil
 }
 
-// reconcileAccess grants each listed Identity its role and revokes bindings
+// reconcileAccess grants each listed Identity its roles and revokes bindings
 // tender granted earlier that are no longer wanted. status.bindings tracks
 // what tender granted, and stays accurate even when a call fails midway.
 func (r *BucketReconciler) reconcileAccess(ctx context.Context, b *cloudv1alpha1.Bucket, name string) error {
@@ -238,7 +238,11 @@ func (r *BucketReconciler) desiredBindings(ctx context.Context, b *cloudv1alpha1
 		if role == "" {
 			role = cloudv1alpha1.BucketRoleObjectAdmin
 		}
-		out = append(out, cloudv1alpha1.BucketBinding{Role: role.IAMRole(), Member: "serviceAccount:" + id.Status.ServiceAccount})
+		member := "serviceAccount:" + id.Status.ServiceAccount
+		out = append(out, cloudv1alpha1.BucketBinding{Role: role.IAMRole(), Member: member})
+		if a.ReadBucket {
+			out = append(out, cloudv1alpha1.BucketBinding{Role: cloudv1alpha1.BucketReaderRole, Member: member})
+		}
 	}
 	return out, nil
 }
