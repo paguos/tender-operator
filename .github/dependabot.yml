@@ -1,0 +1,35 @@
+# Dependabot keeps libraries and base images current. Runtime and image bumps
+# use `fix(deps):` so release-please cuts a patch release and they reach prod;
+# dev-only bumps use `chore(deps-dev):` and don't release on their own.
+# Minor and patch updates are grouped into one PR per ecosystem; majors come
+# one PR each so breaking changes get looked at on their own.
+version: 2
+updates:
+
+  - package-ecosystem: "gomod"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "fix"
+      prefix-development: "chore"
+      include: "scope"
+    groups:
+      go:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "fix"
+      prefix-development: "chore"
+      include: "scope"
+    groups:
+      docker:
+        update-types: ["minor", "patch"]
