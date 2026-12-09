@@ -1,5 +1,5 @@
 # Cross-compiles on the build platform, so multi-arch builds need no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.26.3-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.0-alpine AS build
 ARG TARGETOS TARGETARCH APP_VERSION=dev
 WORKDIR /src
 COPY go.mod go.sum ./
