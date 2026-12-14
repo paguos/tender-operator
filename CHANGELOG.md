@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/paguos/tender-operator/compare/v0.5.2...v0.5.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump golang ([#19](https://github.com/paguos/tender-operator/issues/19)) ([1abfb61](https://github.com/paguos/tender-operator/commit/1abfb617f61ddf1b47139e4ca1a0a386538230f3))
+
 ## [0.5.2](https://github.com/paguos/tender-operator/compare/v0.5.1...v0.5.2) (2026-12-09)
 
 
