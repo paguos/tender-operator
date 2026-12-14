@@ -125,7 +125,7 @@ Then install with Kustomize, pinned to a release:
 ```yaml
 # kustomization.yaml
 resources:
-  - https://github.com/paguos/tender-operator//config/default?ref=v0.5.2
+  - https://github.com/paguos/tender-operator//config/default?ref=v0.5.3
 configMapGenerator:
   - name: tender-config
     namespace: tender-system
