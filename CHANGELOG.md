@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4](https://github.com/paguos/tender-operator/compare/v0.5.3...v0.5.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump the go group across 1 directory with 4 updates ([#20](https://github.com/paguos/tender-operator/issues/20)) ([4396226](https://github.com/paguos/tender-operator/commit/4396226dc176bd3ab32c48ea9b574cdad06e7eaa))
+
 ## [0.5.3](https://github.com/paguos/tender-operator/compare/v0.5.2...v0.5.3) (2026-12-14)
 
 
