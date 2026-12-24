@@ -19,6 +19,17 @@ updates:
     groups:
       go:
         update-types: ["minor", "patch"]
+    ignore:
+      # k8s.io/* 0.38 does not build with controller-runtime v0.25.3: its fake client
+      # pulls structured-merge-diff v6 while apimachinery 0.38 needs v7 (see #23).
+      # Remove once a controller-runtime release supports Kubernetes 0.38.
+      # Patch updates still flow; only the 0.x minor bump is ignored.
+      - dependency-name: "k8s.io/api"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "k8s.io/apimachinery"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "k8s.io/client-go"
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: "docker"
     directories:
